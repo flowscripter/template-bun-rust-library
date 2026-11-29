@@ -31,11 +31,16 @@ bunx typedoc --readme none index.ts
 
 - `index.ts` -- public entry point, re-exports from `src/lib.ts`
 - `src/lib.ts` -- TypeScript bindings; uses `bun:ffi` and `dlopen` to load the compiled Rust shared library
-- `lib-path.ts` -- resolves the platform-specific path to the compiled `.so`/`.dylib`/`.dll`
+- `src/lib-path.ts` -- resolves the platform-specific path to the compiled `.so`/`.dylib`/`.dll`
 - `src/lib.rs` -- Rust library source; exposes `add` via `#[no_mangle]` for FFI
 - `tests/world_test.ts` -- Bun test suite for the TypeScript bindings
+- `tests/lib_path_test.ts`, `tests/get_lib_path_test.ts` -- tests for library path resolution; `getLibPath` tests run in a temp dir with `os.homedir` and `fetch` mocked, so they never touch `~/.flowscripter`
 - `tests/integration_test.rs` -- Rust integration tests
 - `Cargo.toml` -- Rust crate definition (crate-type = `cdylib` for FFI)
 - `tsconfig.json` -- TypeScript config; includes `"types": ["bun", "node"]` in compilerOptions
 
 The Rust library must be built with `cargo build --release` before running `bun test`, as the FFI binding loads the compiled artifact at runtime.
+
+## Coverage
+
+CI reports Bun line coverage (`coverage/lcov.info`) with the in-house coverage step from `flowscripter/.github`; Rust code is not included. The validate workflow passes no thresholds, so the org default (80% total and patch) applies, and repos made from this template inherit it. Keep Bun coverage at or above 80% (`bun test --coverage`). Badges are served from the orphan `badges` branch, written by the release workflow.
