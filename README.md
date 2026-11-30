@@ -7,7 +7,7 @@
 [![rust doc](https://img.shields.io/docsrs/flowscripter_template_bun_rust_library)](https://docs.rs/flowscripter_template_bun_rust_library)
 [![license](https://raw.githubusercontent.com/flowscripter/template-bun-rust-library/badges/license.svg)](https://github.com/flowscripter/template-bun-rust-library/blob/main/LICENSE)
 
-> Project template for a Rust library with Bun FFI bindings.
+> Project template for a Rust library with Bun FFI bindings
 
 ## Template Usage
 
