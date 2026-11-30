@@ -1,9 +1,13 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, spyOn, test } from "bun:test";
 import { world } from "../src/lib.ts";
 
 describe("World Tests", () => {
-  test("Simple Test", () => {
+  test("calls the native add function", () => {
+    const infoSpy = spyOn(console, "info").mockImplementation(() => {});
+
     world();
-    expect(true);
+
+    expect(infoSpy).toHaveBeenCalledWith("World 4");
+    infoSpy.mockRestore();
   });
 });
