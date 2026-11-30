@@ -1,18 +1,19 @@
-import { dlopen, FFIType } from "bun:ffi";
-import { getLibPath } from "./lib-path.ts";
-
-const libPath = await getLibPath("flowscripter_template_bun_rust_library");
-
-console.debug(`dlopen libPath: ${libPath}`);
+import { FFIType } from "bun:ffi";
+import { loadLibrary } from "@flowscripter/bun-ffi-loader";
+import packageJson from "../package.json";
 
 const {
   symbols: { add },
-} = dlopen(libPath, {
-  add: {
-    args: [FFIType.i32, FFIType.i32],
-    returns: FFIType.i32,
+} = await loadLibrary(
+  "flowscripter_template_bun_rust_library",
+  {
+    add: {
+      args: [FFIType.i32, FFIType.i32],
+      returns: FFIType.i32,
+    },
   },
-});
+  { baseUri: packageJson.ffiLibBaseUri },
+);
 
 /**
  * Adds 2 and 2 and logs the result as "World 4"

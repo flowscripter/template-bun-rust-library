@@ -30,11 +30,9 @@ bunx typedoc --readme none index.ts
 ## Architecture
 
 - `index.ts` -- public entry point, re-exports from `src/lib.ts`
-- `src/lib.ts` -- TypeScript bindings; uses `bun:ffi` and `dlopen` to load the compiled Rust shared library
-- `src/lib-path.ts` -- resolves the platform-specific path to the compiled `.so`/`.dylib`/`.dll`
+- `src/lib.ts` -- TypeScript bindings; loads the compiled Rust shared library with `loadLibrary` from `@flowscripter/bun-ffi-loader` (lookup order: `target/release`, `~/.flowscripter/lib`, download from `package.json` `ffiLibBaseUri`). Do not add a local copy of the lookup/download/`dlopen` code; change the loader package instead
 - `src/lib.rs` -- Rust library source; exposes `add` via `#[no_mangle]` for FFI
-- `tests/world_test.ts` -- Bun test suite for the TypeScript bindings
-- `tests/lib_path_test.ts`, `tests/get_lib_path_test.ts` -- tests for library path resolution; `getLibPath` tests run in a temp dir with `os.homedir` and `fetch` mocked, so they never touch `~/.flowscripter`
+- `tests/world_test.ts` -- Bun test suite for the TypeScript bindings (loads the real library from `target/release`)
 - `tests/integration_test.rs` -- Rust integration tests
 - `Cargo.toml` -- Rust crate definition (crate-type = `cdylib` for FFI)
 - `tsconfig.json` -- TypeScript config; includes `"types": ["bun", "node"]` in compilerOptions
