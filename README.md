@@ -1,8 +1,8 @@
 # template-bun-rust-library
 
 [![version](https://raw.githubusercontent.com/flowscripter/template-bun-rust-library/badges/version.svg)](https://github.com/flowscripter/template-bun-rust-library/releases)
-[![build](https://github.com/flowscripter/template-bun-rust-library/actions/workflows/release-bun-rust-library.yml/badge.svg?branch=main)](https://github.com/flowscripter/template-bun-rust-library/actions/workflows/release-bun-rust-library.yml)
-[![coverage](https://raw.githubusercontent.com/flowscripter/template-bun-rust-library/badges/coverage.svg)](https://github.com/flowscripter/template-bun-rust-library/actions/workflows/release-bun-rust-library.yml?query=branch%3Amain)
+[![build](https://github.com/flowscripter/template-bun-rust-library/actions/workflows/release-bun-rust-library.yml/badge.svg?branch=main)](https://github.com/flowscripter/template-bun-rust-library/actions/workflows/release-bun-rust-library.yml?query=branch%3Amain+is%3Asuccess)
+[![coverage](https://raw.githubusercontent.com/flowscripter/template-bun-rust-library/badges/coverage.svg)](https://github.com/flowscripter/template-bun-rust-library/blob/badges/coverage.md)
 [![docs](https://raw.githubusercontent.com/flowscripter/template-bun-rust-library/badges/docs.svg)](https://flowscripter.github.io/template-bun-rust-library/index.html)
 [![rust doc](https://img.shields.io/docsrs/flowscripter_template_bun_rust_library)](https://docs.rs/flowscripter_template_bun_rust_library)
 [![license](https://raw.githubusercontent.com/flowscripter/template-bun-rust-library/badges/license.svg)](https://github.com/flowscripter/template-bun-rust-library/blob/main/LICENSE)
