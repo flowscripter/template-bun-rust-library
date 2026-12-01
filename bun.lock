@@ -4,6 +4,9 @@
   "workspaces": {
     "": {
       "name": "@flowscripter/template-bun-rust-library",
+      "dependencies": {
+        "@flowscripter/bun-ffi-loader": "^1.1.1",
+      },
       "devDependencies": {
         "@types/bun": "^1.4.5",
         "oxfmt": "0.79.0",
@@ -15,6 +18,8 @@
     },
   },
   "packages": {
+    "@flowscripter/bun-ffi-loader": ["@flowscripter/bun-ffi-loader@1.1.1", "", { "peerDependencies": { "typescript": "^7.0.2" } }, "sha512-dCjMAdf6KGEFJztxL7l+4uqs8zQB82wgzOy2p7dKyDQ8U9i0UjLEVRqnGlg6dvr47QyMJG2r6JEccjVHgNRWZQ=="],
+
     "@oxfmt/binding-android-arm-eabi": ["@oxfmt/binding-android-arm-eabi@0.79.0", "", { "os": "android", "cpu": "arm" }, "sha512-xOCQ/rvokUXs8SxOQY5Wy2ukPaZJZ0PmdJovN0ryB1c8DVEtbcvliLdYtINUYh8QOTpmBOctIisSJk9tvh+J6w=="],
 
     "@oxfmt/binding-android-arm64": ["@oxfmt/binding-android-arm64@0.79.0", "", { "os": "android", "cpu": "arm64" }, "sha512-WMLDvCjjchUYtI6zXKOdzTDGm72BaYZiz1/VhB1rrxdakUZRlJh1aMr3CT6ui51uHcWVBycULIXSZHpw6u2pTQ=="],
