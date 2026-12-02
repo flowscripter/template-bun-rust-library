@@ -1,3 +1,4 @@
+import path from "node:path";
 import { FFIType } from "bun:ffi";
 import { loadLibrary } from "@flowscripter/bun-ffi-loader";
 import packageJson from "../package.json";
@@ -12,7 +13,10 @@ const {
       returns: FFIType.i32,
     },
   },
-  { baseUri: packageJson.ffiLibBaseUri },
+  {
+    baseUri: packageJson.ffiLibBaseUri,
+    releaseDir: path.join(import.meta.dir, "..", "target", "release"),
+  },
 );
 
 /**
