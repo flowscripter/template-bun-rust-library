@@ -70,9 +70,9 @@ classDiagram
 
 ### Native Library Loading
 
-`src/lib.ts` opens the compiled Rust library with `loadLibrary` from [@flowscripter/bun-ffi-loader](https://github.com/flowscripter/bun-ffi-loader), passing the `ffiLibBaseUri` from `package.json` as `baseUri`. The loader uses the first of:
+`src/lib.ts` opens the compiled Rust library with `loadLibrary` from [@flowscripter/bun-ffi-loader](https://github.com/flowscripter/bun-ffi-loader), passing the `ffiLibBaseUri` from `package.json` as `baseUri` and this package's own `target/release` as an absolute `releaseDir`. The loader uses the first of:
 
-1. a local release build in `target/release` relative to the working directory
+1. a local release build in `target/release` inside this package (never the working directory)
 2. the installed copy in `~/.flowscripter/lib`
 3. a download from `ffiLibBaseUri` into `~/.flowscripter/lib`
 
