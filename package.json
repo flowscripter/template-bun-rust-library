@@ -41,7 +41,7 @@
     "build": "tsc -p tsconfig.build.json"
   },
   "dependencies": {
-    "@flowscripter/bun-ffi-loader": "^1.1.1"
+    "@flowscripter/bun-ffi-loader": "^1.1.3"
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",
