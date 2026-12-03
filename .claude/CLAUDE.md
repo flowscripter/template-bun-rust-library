@@ -30,9 +30,10 @@ bunx typedoc --readme none index.ts
 ## Architecture
 
 - `index.ts` -- public entry point, re-exports from `src/lib.ts`
-- `src/lib.ts` -- TypeScript bindings; loads the compiled Rust shared library with `loadLibrary` from `@flowscripter/bun-ffi-loader` (lookup order: `target/release` inside this package, passed as an absolute `releaseDir` via `import.meta.dir`, `~/.flowscripter/lib`, download from `package.json` `ffiLibBaseUri`). Do not add a local copy of the lookup/download/`dlopen` code; change the loader package instead
+- `src/lib.ts` -- TypeScript bindings; loads the compiled Rust shared library with `loadLibrary` from `@flowscripter/bun-ffi-loader` (lookup order: `target/release` inside this package, passed as an absolute `releaseDir` via `import.meta.dir`, `~/.flowscripter/lib`, download from `package.json` `ffiLibBaseUri`) with `verifySha256: true`, so a downloaded or installed library is checked against the `<asset>.shasum` the release workflow publishes next to each asset (the `target/release` build is not verified). Do not add a local copy of the lookup/download/`dlopen` code; change the loader package instead
 - `src/lib.rs` -- Rust library source; exposes `add` via `#[no_mangle]` for FFI
 - `tests/world_test.ts` -- Bun test suite for the TypeScript bindings (loads the real library from `target/release`)
+- `tests/loader_options_test.ts` -- checks the options `src/lib.ts` passes to `loadLibrary`, by running `tests/fixtures/print-loader-options.ts` in a subprocess that swaps the loader for a stub with `Bun.plugin`
 - `tests/integration_test.rs` -- Rust integration tests
 - `Cargo.toml` -- Rust crate definition (crate-type = `cdylib` for FFI)
 - `tsconfig.json` -- TypeScript config; includes `"types": ["bun", "node"]` in compilerOptions

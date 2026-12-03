@@ -78,6 +78,8 @@ classDiagram
 
 If none works it throws a `LibraryNotFoundError` listing the candidates it tried. The release workflow updates `ffiLibBaseUri` to point at the release assets.
 
+`src/lib.ts` also sets `verifySha256: true`, so the downloaded library is verified. The release workflow publishes a `<asset>.shasum` (sha256) next to each native library asset. A download is checked against it before it is installed, and the installed copy in `~/.flowscripter/lib` is checked against its stored `.shasum` before use. A copy that fails the check is downloaded again once, and if that also fails the loader throws instead of loading an unverified file. The local `target/release` build is not verified.
+
 ### API
 
 Link to auto-generated API docs:
