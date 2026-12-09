@@ -17,6 +17,7 @@ const {
     baseUri: packageJson.ffiLibBaseUri,
     releaseDir: path.join(import.meta.dir, "..", "target", "release"),
     verifySha256: true,
+    version: packageJson.version,
   },
 );
 
