@@ -11,6 +11,6 @@ dependencies = [
 
 [[package]]
 name = "flowscripter_template_rust_library"
-version = "1.1.46"
+version = "1.1.47"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ccbc400099bb47ce4dbb52c1cefe5f389c9e2bb0f3453e1be765ad8382df429d"
+checksum = "88363b007723827af4942ccf775fa817b111b94be052bf2b1d559ce2c44dd7a7"
