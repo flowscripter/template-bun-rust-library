@@ -41,15 +41,15 @@
     "build": "tsc -p tsconfig.build.json"
   },
   "dependencies": {
-    "@flowscripter/bun-ffi-loader": "^1.4.0"
+    "@flowscripter/bun-ffi-loader": "^1.4.2"
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",
-    "oxfmt": "0.79.0",
-    "oxlint": "1.94.0"
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0"
   },
   "peerDependencies": {
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "ffiLibBaseUri": "https://github.com/flowscripter/template-bun-rust-library/releases/download/v1.4.1",
   "typedocOptions": {
