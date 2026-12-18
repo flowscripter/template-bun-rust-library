@@ -1,0 +1,12 @@
+name: check-bun-rust-dependencies
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 0 * * 1,4"
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  call-check-bun-rust-dependencies:
+    uses: flowscripter/.github/.github/workflows/check-bun-rust-dependencies.yml@v1
+    secrets: inherit
