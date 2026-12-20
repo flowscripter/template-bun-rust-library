@@ -44,3 +44,7 @@ The Rust library must be built with `cargo build --release` before running `bun 
 ## Coverage
 
 CI reports Bun line coverage (`coverage/lcov.info`) with the in-house coverage step from `flowscripter/.github`; Rust code is not included. The validate workflow passes no thresholds, so the org default (80% total and patch) applies, and repos made from this template inherit it. Keep Bun coverage at or above 80% (`bun test --coverage`). Badges are served from the orphan `badges` branch, written by the release workflow.
+
+## API Doc Links
+
+Exported symbol names written as inline code in `README.md` link to their API docs (typedoc for this package and `@flowscripter/bun-ffi-loader`, docs.rs for the crate). After changing the README, build the docs (`bunx typedoc index.ts`, `cargo doc --no-deps`) and run `python3 -I ~/projects/flowscripter/.github/actions/api-doc-links/api_doc_links.py --fix`; CI runs `--check`. The README ignores `version` (`<!-- api-doc-links: ignore version -->`) because it means the `package.json` field and loader option there, not the Rust `version` function.

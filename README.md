@@ -70,13 +70,15 @@ classDiagram
 
 ### Native Library Loading
 
-`src/lib.ts` opens the compiled Rust library with `loadLibrary` from [@flowscripter/bun-ffi-loader](https://github.com/flowscripter/bun-ffi-loader), passing the `ffiLibBaseUri` from `package.json` as `baseUri`, the `version` from `package.json` as `version`, and this package's own `target/release` as an absolute `releaseDir`. The loader uses the first of:
+<!-- api-doc-links: ignore version -->
+
+`src/lib.ts` opens the compiled Rust library with [`loadLibrary`](https://flowscripter.github.io/bun-ffi-loader/variables/loadLibrary.html) from [@flowscripter/bun-ffi-loader](https://github.com/flowscripter/bun-ffi-loader), passing the `ffiLibBaseUri` from `package.json` as `baseUri`, the `version` from `package.json` as `version`, and this package's own `target/release` as an absolute `releaseDir`. The loader uses the first of:
 
 1. a local release build in `target/release` inside this package (never the working directory)
 2. the installed copy in `~/.flowscripter/lib/<libName>/<version>/`
 3. a download from `ffiLibBaseUri` into `~/.flowscripter/lib/<libName>/<version>/`
 
-If none works it throws a `LibraryNotFoundError` listing the candidates it tried. The release workflow updates `ffiLibBaseUri` to point at the release assets, so each release downloads its own native library. After a download the loader removes this library's other version folders and any older unversioned copy in `~/.flowscripter/lib`, as a best effort.
+If none works it throws a [`LibraryNotFoundError`](https://flowscripter.github.io/bun-ffi-loader/classes/LibraryNotFoundError.html) listing the candidates it tried. The release workflow updates `ffiLibBaseUri` to point at the release assets, so each release downloads its own native library. After a download the loader removes this library's other version folders and any older unversioned copy in `~/.flowscripter/lib`, as a best effort.
 
 The Rust library exports `version()`, which returns its crate version (`CARGO_PKG_VERSION`) as a static NUL-terminated string. The release workflow keeps the crate and package versions in step, and the loader calls `version()` on an installed copy and throws an error naming both versions if it differs from the package version. The local `target/release` build is not checked.
 
