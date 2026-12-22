@@ -16,7 +16,7 @@ bun install
 cargo test
 cargo build --release && bun test
 
-# Format (auto-fixes in place; needs Bun 1.4.6 or newer)
+# Format (auto-fixes in place)
 bun fmt
 cargo fmt
 
