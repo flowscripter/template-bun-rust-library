@@ -5,7 +5,10 @@ import packageJson from "../package.json";
 describe("Loader Options Tests", () => {
   test("loads the library with sha256 verification and the package version from the release assets", async () => {
     const proc = Bun.spawn(
-      [process.execPath, path.join(import.meta.dir, "fixtures", "print-loader-options.ts")],
+      [
+        process.execPath,
+        path.join(import.meta.dir, "fixtures", "print-loader-options.ts"),
+      ],
       { stdout: "pipe", stderr: "inherit" },
     );
     const output = await new Response(proc.stdout).text();
