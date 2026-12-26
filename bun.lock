@@ -5,7 +5,7 @@
     "": {
       "name": "@flowscripter/template-bun-rust-library",
       "dependencies": {
-        "@flowscripter/bun-ffi-loader": "^1.4.2",
+        "@flowscripter/bun-ffi-loader": "^1.4.3",
       },
       "devDependencies": {
         "@types/bun": "^1.5.0",
@@ -16,7 +16,7 @@
     },
   },
   "packages": {
-    "@flowscripter/bun-ffi-loader": ["@flowscripter/bun-ffi-loader@1.4.2", "", { "peerDependencies": { "typescript": "^7.0.2" } }, "sha512-LKY4j9eNSZ0CYeKZjcvc9aRhKZEej1CFOW1lqArmWdJ7rXKlb0PZ5wxJLEuMgDh0zh+OG6rSr6zUCTfLiro2rA=="],
+    "@flowscripter/bun-ffi-loader": ["@flowscripter/bun-ffi-loader@1.4.3", "", { "peerDependencies": { "typescript": "^7.1.2" } }, "sha512-PCQQu4mJRuwI5697vI8LRezLsIOca+AxvHmbhnrV6fWYSTnROWK34Ee/qjEiBJSAlVifkdj9+sqiOQKnTNEWwg=="],
 
     "@types/bun": ["@types/bun@1.5.0", "", { "dependencies": { "bun-types": "1.5.0" } }, "sha512-0M9ZFP/obsQnRCvch2JAtu4i4NOCs3Joij6C/vIeAnAql2Af90NZbgrFIOY/5KCZPQ0ModYyEfF6iCD95zsawQ=="],
 
