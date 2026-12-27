@@ -6,8 +6,15 @@ import { suffix } from "bun:ffi";
 import packageJson from "../package.json";
 
 const libName = "flowscripter_template_bun_rust_library";
-const fileName = suffix === "dll" ? `${libName}.dll` : `lib${libName}.${suffix}`;
-const releaseBuild = path.join(import.meta.dir, "..", "target", "release", fileName);
+const fileName =
+  suffix === "dll" ? `${libName}.dll` : `lib${libName}.${suffix}`;
+const releaseBuild = path.join(
+  import.meta.dir,
+  "..",
+  "target",
+  "release",
+  fileName,
+);
 
 let installDir: string | undefined;
 
@@ -19,7 +26,9 @@ afterEach(async () => {
 });
 
 async function loadInstalled(folderVersion: string, expectedVersion: string) {
-  installDir = await mkdtemp(path.join(os.tmpdir(), "template-bun-rust-library-"));
+  installDir = await mkdtemp(
+    path.join(os.tmpdir(), "template-bun-rust-library-"),
+  );
   const folder = path.join(installDir, libName, folderVersion);
   await mkdir(folder, { recursive: true });
   await copyFile(releaseBuild, path.join(folder, fileName));
@@ -43,7 +52,10 @@ async function loadInstalled(folderVersion: string, expectedVersion: string) {
 
 describe("Version Tests", () => {
   test("loads an installed copy whose version() matches the package version", async () => {
-    const result = await loadInstalled(packageJson.version, packageJson.version);
+    const result = await loadInstalled(
+      packageJson.version,
+      packageJson.version,
+    );
 
     expect(result.exitCode).toBe(0);
     expect(result.stdout.trim()).toBe("4");
@@ -53,6 +65,8 @@ describe("Version Tests", () => {
     const result = await loadInstalled("0.0.0-other", "0.0.0-other");
 
     expect(result.exitCode).not.toBe(0);
-    expect(result.stderr).toContain(`reports version ${packageJson.version}, expected 0.0.0-other`);
+    expect(result.stderr).toContain(
+      `reports version ${packageJson.version}, expected 0.0.0-other`,
+    );
   });
 });
