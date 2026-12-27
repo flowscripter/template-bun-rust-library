@@ -16,7 +16,11 @@ const {
   {
     baseUri: packageJson.ffiLibBaseUri,
     releaseDir: path.join(import.meta.dir, "..", "target", "release"),
-    verifySha256: true,
+    verifyProvenance: {
+      repository: "flowscripter/template-bun-rust-library",
+      workflow:
+        "flowscripter/.github/.github/workflows/release-bun-rust-library.yml",
+    },
     version: packageJson.version,
   },
 );
